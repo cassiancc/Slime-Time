@@ -1,5 +1,6 @@
 package cc.cassian.slime;
 
+import cc.cassian.asphodel.Platform;
 import cc.cassian.slime.platform.FieldGuideEntrypoint;
 import cc.cassian.slime.registry.*;
 
@@ -11,7 +12,7 @@ import org.slf4j.LoggerFactory;
 @NullMarked
 public class SlimeTime {
 	public static final String MOD_ID = "slime_time";
-	public static final ModConfig CONFIG = ModConfig.createToml(Platform.getConfigDirectory(), "", MOD_ID, ModConfig.class);
+	public static final ModConfig CONFIG = ModConfig.createToml(Platform.INSTANCE.configPath(), "", MOD_ID, ModConfig.class);
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static Identifier of(String name) {
@@ -20,6 +21,7 @@ public class SlimeTime {
 
 	public static void onInitialize() {
 		LOGGER.info("Slime the world!");
+		SlimeDispenseBehaviorTypes.init();
 		SlimeAttributes.touch();
 		SlimeDataComponents.touch();
 		SlimeBlocks.touch();
@@ -30,7 +32,7 @@ public class SlimeTime {
 		SlimeEffects.touch();
 		SlimeSoundEvents.touch();
 		SlimeParticleTypes.touch();
-		if (Platform.isModLoaded("fieldguide")) {
+		if (Platform.INSTANCE.isModLoaded("fieldguide")) {
 			FieldGuideEntrypoint.registerProvider();
 		}
 	}

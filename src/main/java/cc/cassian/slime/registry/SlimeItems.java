@@ -5,6 +5,7 @@ import cc.cassian.slime.component.ForceMultiplier;
 import cc.cassian.slime.item.SlimeBucketItem;
 import cc.cassian.slime.item.SlimeSlingItem;
 import cc.cassian.slime.tags.SlimeItemTags;
+import cc.cassian.slime.util.SlimeDispenserIds;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,7 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 //? if >26.1
-//import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.Item;
@@ -32,8 +33,8 @@ public interface SlimeItems {
 					.add(SlimeAttributes.BOUNCINESS, new AttributeModifier(SlimeTime.of("slime_boots"), 1f, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET)
 					.build()));
 
-	Item SLIME_BUCKET = register("slime_bucket", (p) -> new SlimeBucketItem(EntityType.SLIME, SoundEvents.BUCKET_EMPTY_TADPOLE, p), (new Item.Properties()).stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).craftRemainder(Items.BUCKET).component(DataComponents.USE_REMAINDER, new UseRemainder(new ItemStackTemplate(Items.BUCKET))));
-	Item MAGMA_CUBE_BUCKET = register("magma_cube_bucket", (p) -> new SlimeBucketItem(EntityType.MAGMA_CUBE, SoundEvents.BUCKET_EMPTY_TADPOLE, p), (new Item.Properties()).stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).craftRemainder(Items.BUCKET).component(DataComponents.USE_REMAINDER, new UseRemainder(new ItemStackTemplate(Items.BUCKET))));
+	Item SLIME_BUCKET = register("slime_bucket", (p) -> new SlimeBucketItem(EntityTypes.SLIME, SoundEvents.BUCKET_EMPTY_TADPOLE, p), (new Item.Properties()).stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).craftRemainder(Items.BUCKET).component(DataComponents.USE_REMAINDER, new UseRemainder(new ItemStackTemplate(Items.BUCKET))).dispensed(SlimeDispenserIds.SLIME_BUCKET_BEHAVIOR));
+	Item MAGMA_CUBE_BUCKET = register("magma_cube_bucket", (p) -> new SlimeBucketItem(EntityTypes.MAGMA_CUBE, SoundEvents.BUCKET_EMPTY_TADPOLE, p), (new Item.Properties()).stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).craftRemainder(Items.BUCKET).component(DataComponents.USE_REMAINDER, new UseRemainder(new ItemStackTemplate(Items.BUCKET))).dispensed(SlimeDispenserIds.SLIME_BUCKET_BEHAVIOR));
 	Item SLIME_SLING = register("slime_sling", SlimeSlingItem::new, new Item.Properties().component(SlimeDataComponents.FORCE_MULTIPLIER, ForceMultiplier.DEFAULT).durability(128).repairable(SlimeItemTags.SLIME_BALLS).stacksTo(1));
 
 

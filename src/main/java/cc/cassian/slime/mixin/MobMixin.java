@@ -18,14 +18,14 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.entity.item.ItemEntity;
 //? <26.2 {
-import net.minecraft.advancements.CriteriaTriggers;
-//?} else {
-/*import net.minecraft.advancements.triggers.CriteriaTriggers;
+/*import net.minecraft.advancements.CriteriaTriggers;
+*///?} else {
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
-import net.minecraft.world.entity.monster.MagmaCube;
-import net.minecraft.world.entity.monster.Slime;
-*///?}
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.monster.cubemob.MagmaCube;
+import net.minecraft.world.entity.monster.cubemob.Slime;
+//?}
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;

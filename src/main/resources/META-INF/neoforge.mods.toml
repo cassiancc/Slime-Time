@@ -27,6 +27,13 @@ versionRange="[26.1, 26.2)"
 ordering="NONE"
 side="BOTH"
 
+[[dependencies.slime_time]]
+modId="asphodel_api"
+type="required"
+versionRange="[1.4.4, )"
+ordering="NONE"
+side="BOTH"
+
 [[mixins]]
 config = "slime_time.mixins.json"
 

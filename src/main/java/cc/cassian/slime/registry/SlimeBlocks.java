@@ -12,6 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -34,7 +35,7 @@ public interface SlimeBlocks {
 		for (SlimeColor value : SlimeColor.values()) {
 			if (!SlimeColor.isDefault(value)) {
 				String dyedBlockName = "%s_%s".formatted(value.getName(), name);
-				map.put(value, registerBlock(dyedBlockName, blockFactory, settings.mapColor(value.getDyeColor()), true));
+				map.put(value, registerBlock(dyedBlockName, blockFactory, settings.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(value.getDyeColor())), true));
 			}
 		}
 		return map;

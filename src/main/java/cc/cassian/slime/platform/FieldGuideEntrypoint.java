@@ -7,7 +7,7 @@ import com.evandev.fieldguide.api.variant.VariantDef;
 import com.evandev.fieldguide.api.variant.VariantProvider;
 import com.evandev.fieldguide.variant.FieldGuideVariantManager;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,7 @@ public class FieldGuideEntrypoint {
 
         @Override
         public List<VariantDef> getVariants(Slime entity) {
-            if (entity.is(net.minecraft.world.entity.EntityType.SLIME) && SlimeTime.CONFIG.colorfulSlimes.colourfulSlimes) {
+            if (entity.is(net.minecraft.world.entity.EntityTypes.SLIME) && SlimeTime.CONFIG.colorfulSlimes.colourfulSlimes) {
                 ArrayList<VariantDef> list = new ArrayList<>();
                 for (SlimeColor color : SlimeColor.values()) {
                     list.add(new VariantDef(color.getName(), color));

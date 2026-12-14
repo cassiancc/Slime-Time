@@ -1,0 +1,8 @@
+[
+  {
+    "type": "slime_time:throw_slime_ball"
+  },
+  {
+    "type": "minecraft:drop_item"
+  }
+]

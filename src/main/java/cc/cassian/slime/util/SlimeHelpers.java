@@ -16,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Position;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.ShootProjectileDispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -178,7 +179,7 @@ public class SlimeHelpers {
                 if (player != null) {
                     Projectile.spawnProjectileFromRotation(SlimeballEntity::new, serverLevel, itemStack, player, 0.0F, 1.5F, 1.0F);
                 } else {
-                    ProjectileItem.DispenseConfig config = ProjectileItem.DispenseConfig.DEFAULT;
+                    ShootProjectileDispenseBehavior config = ShootProjectileDispenseBehavior.DEFAULT;
                     Projectile.spawnProjectileUsingShoot(new SlimeballEntity(level, pos.x(), pos.y(), pos.z(), itemStack), serverLevel, itemStack, angle.x(), angle.y(), angle.z(), config.power(), config.uncertainty());
                 }
             }

@@ -73,7 +73,7 @@ public class SlimeballEntity extends ThrowableItemProjectile implements SlimeEnt
 			if (this.isInWater()) {
 				ServerLevel level = (ServerLevel) this.level();
 				level.playSound(this, this.blockPosition(),
-						SoundEvents.BUBBLE_POP, SoundSource.NEUTRAL,
+						SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.NEUTRAL,
 						this.getBounce() * .7f, this.getBounce() * 1.5f
 				);
 				this.discard();

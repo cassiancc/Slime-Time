@@ -24,13 +24,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 //? if >26.1 {
-/*import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
-*///?} else {
-import net.minecraft.world.entity.monster.MagmaCube;
-import net.minecraft.world.entity.monster.Slime;
+//?} else {
+/*import net.minecraft.world.entity.monster.cubemob.MagmaCube;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.advancements.CriteriaTriggers;
-//?}
+*///?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -104,7 +104,7 @@ public class SlimeBucketItem extends BucketItem {
 
 	private void spawn(final ServerLevel level, final ItemStack itemStack, final BlockPos spawnPos) {
 		Mob mob = this.type.create(level, EntityType.createDefaultStackConfig(level, itemStack, null), spawnPos, EntitySpawnReason.BUCKET, true, false);
-		if (mob instanceof Slime slime) {
+		if (mob instanceof AbstractCubeMob slime) {
 			CustomData entityData = itemStack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY);
 			loadFromBucketTag(slime, entityData.copyTag());
 			slime.setPersistenceRequired();
@@ -140,11 +140,11 @@ public class SlimeBucketItem extends BucketItem {
 				tag.putBoolean("Invulnerable", true);
 			}
 
-			if (entity instanceof Slime slime) {
+			if (entity instanceof AbstractCubeMob slime) {
 				tag.putInt("Size", slime.getSize());
 				if (slime instanceof VariatedSlimeAccess variatedSlimeAccess
 						//? if <26.2
-						&& !(slime instanceof MagmaCube)
+						//&& !(slime instanceof MagmaCube)
 				) {
 					variatedSlimeAccess.slimeTime$getVariant().encode(tag);
 				}
@@ -154,7 +154,7 @@ public class SlimeBucketItem extends BucketItem {
 		});
 	}
 
-	public static void loadFromBucketTag(final Slime entity, final CompoundTag tag) {
+	public static void loadFromBucketTag(final AbstractCubeMob entity, final CompoundTag tag) {
 		tag.getBoolean("NoAI").ifPresent(entity::setNoAi);
 		tag.getBoolean("Silent").ifPresent(entity::setSilent);
 		tag.getBoolean("NoGravity").ifPresent(entity::setNoGravity);

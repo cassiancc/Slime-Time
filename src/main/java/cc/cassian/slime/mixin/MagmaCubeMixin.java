@@ -10,10 +10,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 //? if >=26.2 {
-/*import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
-*///?}
-import net.minecraft.world.entity.monster.MagmaCube;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
+//?}
+import net.minecraft.world.entity.monster.cubemob.MagmaCube;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(MagmaCube.class)
 public abstract class MagmaCubeMixin
         //~ if >26.1 'Slime' -> 'AbstractCubeMob' {
-        extends Slime
+        extends AbstractCubeMob
         //~}
         implements BucketableCubeMob {
 

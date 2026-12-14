@@ -4,8 +4,10 @@ package cc.cassian.slime.platform;
 import cc.cassian.slime.SlimeTime;
 import cc.cassian.slime.api.SlimeColor;
 import cc.cassian.slime.registry.SlimeDataComponents;
+import cc.cassian.slime.registry.SlimeDispenseBehaviorTypes;
 import cc.cassian.slime.registry.SlimeItems;
 import cc.cassian.slime.registry.SlimeRecipes;
+import cc.cassian.slime.util.SlimeDispenserIds;
 import cc.cassian.slime.util.SlimeHelpers;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -13,11 +15,14 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -74,6 +79,19 @@ public class FabricEntrypoint implements ModInitializer {
 					FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow(),
 					ALWAYS_ENABLED);
 		}
+		DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
+			modifyContext.modify(Items.SLIME_BALL, (builder, registries, item) -> {
+				var existingBehaviour = builder.get(DataComponents.DISPENSE_BEHAVIOR);
+				Holder.Reference<List<DispenseBehavior>> slimeBallBehaviours = registries.getOrThrow(SlimeDispenserIds.SLIME_BALL_BEHAVIOR);
+				if (existingBehaviour == null) {
+					builder.set(DataComponents.DISPENSE_BEHAVIOR, slimeBallBehaviours);
+				} else {
+					var behaviours = new ArrayList<>(existingBehaviour.value());
+					behaviours.addFirst(slimeBallBehaviours.value().getFirst());
+					builder.set(DataComponents.DISPENSE_BEHAVIOR, Holder.direct(behaviours));
+				}
+			});
+		});
 	}
 
 

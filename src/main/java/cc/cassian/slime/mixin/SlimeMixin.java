@@ -21,9 +21,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 //? if >26.1
-//import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
-import net.minecraft.world.entity.monster.MagmaCube;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
+import net.minecraft.world.entity.monster.cubemob.MagmaCube;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
@@ -37,14 +37,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Slime.class)
 public abstract class SlimeMixin
         //~ if >26.1 'Mob' -> 'AbstractCubeMob' {
-        extends Mob
+        extends AbstractCubeMob
         //~}
         implements VariatedSlimeAccess, BucketableCubeMob {
 
     //? if <26.2 {
-    @Shadow
+    /*@Shadow
     public abstract int getSize();
-    //?}
+    *///?}
 
     protected SlimeMixin(EntityType<Slime> type, Level level) {
         super(type, level);
@@ -54,7 +54,7 @@ public abstract class SlimeMixin
     private void initiallySetRandomVariant(EntityType<Slime> type, Level level, CallbackInfo ci) {
         if (SlimeTime.CONFIG.colorfulSlimes.colourfulSlimes
                 //? if <26.2
-                && !type.equals(EntityType.MAGMA_CUBE)
+                //&& !type.equals(EntityTypes.MAGMA_CUBE)
                 && this.slimeTime$getVariant() == null) {
             if (this.random.nextBoolean()) {
                 this.slimeTime$setVariant(SlimeColor.LIME);
@@ -65,17 +65,17 @@ public abstract class SlimeMixin
     }
 
     //? if <26.2 {
-    @WrapOperation(method = "lambda$remove$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Slime;setSize(IZ)V"))
+    /*@WrapOperation(method = "lambda$remove$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Slime;setSize(IZ)V"))
     private void setVariantOnChildren(Slime instance, int size, boolean updateHealth, Operation<Void> original) {
         if (SlimeTime.CONFIG.colorfulSlimes.colourfulSlimes
                 //? if <26.2
-                && !getType().equals(EntityType.MAGMA_CUBE)
+                //&& !getType().equals(EntityTypes.MAGMA_CUBE)
                 && instance instanceof VariatedSlimeAccess variatedSlimeAccess) {
             variatedSlimeAccess.slimeTime$setVariant(this.slimeTime$getVariant());
         }
         original.call(instance, size, updateHealth);
     }
-    //?}
+    *///?}
 
     @ModifyReturnValue(method = "getParticleType", at = @At(value = "RETURN"))
     private ParticleOptions getVariantParticle(ParticleOptions original) {
@@ -95,7 +95,7 @@ public abstract class SlimeMixin
     @Override
     public void slimeTime$setVariant(SlimeColor variant) {
         //? <26.2
-        if (typeHolder().is(EntityType.MAGMA_CUBE.builtInRegistryHolder().key())) return;
+        //if (typeHolder().is(EntityTypes.MAGMA_CUBE.builtInRegistryHolder().key())) return;
         //? fabric
         this.setAttached(FabricEntrypoint.SLIME_STATE, variant);
         //? neoforge
@@ -105,10 +105,10 @@ public abstract class SlimeMixin
     @Override
     public ItemStack slimeTime$getBucketItem() {
         //? if <26.2 {
-        if ((Object) this instanceof MagmaCube) {
+        /*if ((Object) this instanceof MagmaCube) {
             return new ItemStack(SlimeItems.MAGMA_CUBE_BUCKET);
         }
-        //?}
+        *///?}
         ItemStack bucket = new ItemStack(SlimeItems.SLIME_BUCKET);
         CustomData.update(DataComponents.BUCKET_ENTITY_DATA, bucket, (tag) -> {
             SlimeColor variant = slimeTime$getVariant();

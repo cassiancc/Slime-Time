@@ -119,15 +119,6 @@ dependencies {
     compileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
     localRuntime("maven.modrinth:modmenu:${property("deps.modmenu")}")
 
-    // Configs
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
-    // McQoy
-    compileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
-    localRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-fabric")
-    localRuntime("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
-
     // RRV
     compileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}") {
         isTransitive = false
@@ -145,6 +136,9 @@ dependencies {
     if (stonecutter.eval(mcVersion, "=26.1")) {
         localRuntime("maven.modrinth:field-guide:${property("deps.field_guide")}-fabric")
         localRuntime("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth_config")}")
+    }
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
+        exclude("net.fabricmc")
     }
 
 }

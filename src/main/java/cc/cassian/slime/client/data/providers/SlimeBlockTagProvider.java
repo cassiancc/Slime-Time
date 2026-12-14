@@ -42,10 +42,10 @@ public class SlimeBlockTagProvider extends FabricTagsProvider.BlockTagsProvider 
 
 	public class SlimeTimeTagBuilder {
 		//? if >26.1 {
-		/*private TagAppender<Block> valueLookupBuilder;
-		*///?} else if >1.21.2 {
-		private TagAppender<Block, Block> valueLookupBuilder;
-		 //?} else {
+		private TagAppender<Block> valueLookupBuilder;
+		//?} else if >1.21.2 {
+		/*private TagAppender<Block, Block> valueLookupBuilder;
+		 *///?} else {
 		/*private FabricTagProvider<Block>.FabricTagBuilder valueLookupBuilder;
 		 *///?}
 
@@ -53,10 +53,10 @@ public class SlimeBlockTagProvider extends FabricTagsProvider.BlockTagsProvider 
 
 		public SlimeTimeTagBuilder(TagKey<Block> tag) {
 			//? if >26.1 {
-			/*this.valueLookupBuilder = builder(tag);
-			*///?} else if >1.21.2 {
-			this.valueLookupBuilder = valueLookupBuilder(tag);
-			 //?} else {
+			this.valueLookupBuilder = builder(tag);
+			//?} else if >1.21.2 {
+			/*this.valueLookupBuilder = valueLookupBuilder(tag);
+			 *///?} else {
 			/*this.valueLookupBuilder = getOrCreateTagBuilder(tag);
 			 *///?}
 
@@ -65,19 +65,19 @@ public class SlimeBlockTagProvider extends FabricTagsProvider.BlockTagsProvider 
 
 		public SlimeTimeTagBuilder add(Block item) {
 			//? <26.2 {
-			valueLookupBuilder = valueLookupBuilder.add(item);
-			//?} else {
-			/*valueLookupBuilder = valueLookupBuilder.add(item.builtInRegistryHolder().key());
-			*///?}
+			/*valueLookupBuilder = valueLookupBuilder.add(item);
+			*///?} else {
+			valueLookupBuilder = valueLookupBuilder.add(item.builtInRegistryHolder().key());
+			//?}
 			return this;
 		}
 
 		public SlimeTimeTagBuilder addOptional(Block item) {
 			//? <26.2 {
-			valueLookupBuilder = valueLookupBuilder.addOptional(item);
-			//?} else {
-			/*valueLookupBuilder = valueLookupBuilder.addOptional(item.builtInRegistryHolder().key());
-			*///?}
+			/*valueLookupBuilder = valueLookupBuilder.addOptional(item);
+			*///?} else {
+			valueLookupBuilder = valueLookupBuilder.addOptional(item.builtInRegistryHolder().key());
+			//?}
 			return this;
 		}
 
@@ -93,10 +93,10 @@ public class SlimeBlockTagProvider extends FabricTagsProvider.BlockTagsProvider 
 
 		public SlimeTimeTagBuilder add(Block... items) {
 			//? <26.2 {
-			valueLookupBuilder = valueLookupBuilder.add(items);
-			//?} else {
-			/*valueLookupBuilder.addAll(Arrays.stream(items).map(item -> item.builtInRegistryHolder().key()));
-			*///?}
+			/*valueLookupBuilder = valueLookupBuilder.add(items);
+			*///?} else {
+			valueLookupBuilder.addAll(Arrays.stream(items).map(item -> item.builtInRegistryHolder().key()));
+			//?}
 			return this;
 		}
 
@@ -107,10 +107,10 @@ public class SlimeBlockTagProvider extends FabricTagsProvider.BlockTagsProvider 
 
 		public SlimeTimeTagBuilder addAll(Stream<Block> items) {
 			//? <26.2 {
-			valueLookupBuilder = valueLookupBuilder.addAll(items);
-			//?} else {
-			/*items.map(i->i.builtInRegistryHolder().key()).forEach(valueLookupBuilder::add);
-			*///?}
+			/*valueLookupBuilder = valueLookupBuilder.addAll(items);
+			*///?} else {
+			items.map(i->i.builtInRegistryHolder().key()).forEach(valueLookupBuilder::add);
+			//?}
 			return this;
 		}
 	}
